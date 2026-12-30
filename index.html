@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>한능검퀴즈</title>
+  <meta name="description" content="한국사능력검정시험 40강 학습 퀴즈 — 기본(4~6급·4지선다)과 심화(1~3급·5지선다)">
+  <meta name="theme-color" content="#F7F3EB">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="icons/favicon-64.png" sizes="64x64" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="한능검퀴즈">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div id="app">
+    <header id="topbar"></header>
+    <main id="main" tabindex="-1"></main>
+    <nav id="tabbar" aria-label="주요 메뉴"></nav>
+    <div id="modal-root"></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </div>
+  <noscript>이 앱을 쓰려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+  <script src="data/lectures.js"></script>
+  <script src="data/questions-basic.js"></script>
+  <script src="data/questions-advanced.js"></script>
+  <script src="data/compare.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
