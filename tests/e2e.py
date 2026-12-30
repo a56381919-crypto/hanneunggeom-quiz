@@ -52,7 +52,11 @@ def start_local_server():
 
 def make_router(base_url, mirror_dir):
     base = base_url.rstrip("/") + "/"
-    mirror = pathlib.Path(mirror_dir) if mirror_dir else None
+    mirror = None
+    if mirror_dir:
+        mirror = pathlib.Path(mirror_dir)
+        if not mirror.is_absolute():
+            mirror = WORKSPACE / mirror
 
     def handler(route):
         url = route.request.url
@@ -89,8 +93,9 @@ def no_hscroll(pg, label):
     ok(sw <= iw, f"{label}: 가로 스크롤 없음 ({sw} <= {iw})")
 
 
-def new_page(browser, w, h, errors, cons):
-    ctx = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=2)
+def new_page(browser, w, h, errors, cons, block_sw=False):
+    kw = {"service_workers": "block"} if block_sw else {}
+    ctx = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=2, **kw)
     pg = ctx.new_page()
     pg.on("pageerror", lambda e: errors.append(f"{w}x{h} pageerror: {e}"))
     pg.on("console", lambda m: cons.append(m.text) if m.type == "error" else None)
@@ -125,7 +130,7 @@ def main():
             ctx0.close()
 
         # ---------------- iPhone 390x844 ----------------
-        ctx, pg = new_page(browser, 390, 844, errors, cons)
+        ctx, pg = new_page(browser, 390, 844, errors, cons, bool(args.mirror))
         if args.mirror:
             pg.route("**/*", make_router(base, args.mirror))
         goto(pg, base)
@@ -386,7 +391,7 @@ def main():
         ctx.close()
 
         # ---------------- 작은 폰 360x740 ----------------
-        ctx, pg = new_page(browser, 360, 740, errors, cons)
+        ctx, pg = new_page(browser, 360, 740, errors, cons, bool(args.mirror))
         if args.mirror:
             pg.route("**/*", make_router(base, args.mirror))
         goto(pg, base)
@@ -397,7 +402,7 @@ def main():
         ctx.close()
 
         # ---------------- 아이패드 768x1024 ----------------
-        ctx, pg = new_page(browser, 768, 1024, errors, cons)
+        ctx, pg = new_page(browser, 768, 1024, errors, cons, bool(args.mirror))
         if args.mirror:
             pg.route("**/*", make_router(base, args.mirror))
         goto(pg, base)

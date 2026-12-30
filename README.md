@@ -63,6 +63,14 @@ python3 tests/e2e.py --url https://hanneunggeom-quiz.vercel.app/ --mirror work/h
 - `tests/e2e.py`는 이 샌드박스 Chromium의 HTTPS 제약 때문에, 배포본 검증 시 배포 URL에서 내려받은 미러 파일로 응답합니다(URL은 배포 주소 그대로). 파일은 SHA-256으로 로컬과 일치 확인합니다.
 - 커버리지: 가로 스크롤 없음(390/360/768), 콘솔·페이지 에러 0, 홈 모드 토글, 강좌 필터·검색·상세·별 체크·퀴즈 정답/오답/해설, 모의고사 10문항 응시·번호표·별표·제출·점수·예상 급수·시대별 막대·오답 3문항 자동 누적, 연표/비교 검색·필터, 오답 다시 풀기·복습 완료, 프로필 추가·전환·이름 변경·새로고침 유지.
 
+## 검증 기록 (2026-12-30)
+
+- `tests/verify_data.py`: 통과 체크 2,898건 · 오류 0건 — 40강 전부, 기본 141 / 심화 142 / 총 283문항, 강좌별 배분(1강 2/2, 그 외 3+), 보기 4/5개, answer 범위, 보기 중복·빈 해설 0, ID 중복 0, 비교 16세트·연표 143건
+- `tests/e2e.py --tag local`: **PASS 85 / FAIL 0** (390×844·360×740·768×1024, 가로 스크롤 0, 콘솔·페이지 에러 0)
+- `tests/e2e.py --url https://hanneunggeom-quiz.vercel.app/ --mirror work/hanneunggeom-deploy-mirror --tag deploy`: **PASS 85 / FAIL 0** (배포본 15개 파일 SHA-256 전부 로컬과 일치, `index.html` `d83eb92c48fa…`)
+- 사실 검수로 고친 문항: `a-11-2`(무신정변 이후 옳지 않은 보기를 이자겸으로 교체), `a-18-2`(병자호란 정묘호란 시점 보기 명확화), `a-35-2`(3·1 운동 설명 보기를 헌병 경찰 유지로 교체)
+- 대표 스크린샷: `browser/hanneunggeom-home-390.png`, `browser/hanneunggeom-quiz-390.png`, `browser/hanneunggeom-exam-result-390.png`, `browser/hanneunggeom-ipad-768.png`
+
 ## PWA
 
 - `manifest.json` — 이름·테마(`#F7F3EB`)·아이콘(192/512/maskable)
